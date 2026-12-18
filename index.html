@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>Server Health Monitor</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">⌁</div>
+        <div>
+          <p class="eyebrow">SYSTEM DIAGNOSTICS</p>
+          <h1>Server Health Monitor</h1>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span id="overall-pill" class="pill neutral"><span class="dot"></span> Checking</span>
+        <button id="refresh-btn" class="refresh-btn" type="button">
+          <span aria-hidden="true">↻</span> Refresh
+        </button>
+      </div>
+    </header>
+
+    <section class="intro">
+      <div>
+        <p class="eyebrow">LIVE OVERVIEW</p>
+        <h2>Know what's working.</h2>
+        <p class="subtext">Checks this deployed app, its API, and its PostgreSQL connection.</p>
+      </div>
+      <div class="last-check">
+        <span class="muted">LAST CHECK</span>
+        <strong id="last-checked">Waiting for first check…</strong>
+        <span class="muted" id="auto-label">Auto-check every 30 seconds</span>
+      </div>
+    </section>
+
+    <section class="cards" aria-label="Service status">
+      <article class="status-card" id="frontend-card">
+        <div class="card-head"><span class="service-icon">◫</span><span class="pill neutral" id="frontend-status">Checking</span></div>
+        <h3>Frontend</h3>
+        <p class="description">Dashboard page delivery</p>
+        <div class="metric"><strong id="frontend-time">—</strong><span>page loaded</span></div>
+        <p class="detail" id="frontend-detail">This page is currently open in your browser.</p>
+      </article>
+
+      <article class="status-card" id="backend-card">
+        <div class="card-head"><span class="service-icon">⌘</span><span class="pill neutral" id="backend-status">Checking</span></div>
+        <h3>Backend API</h3>
+        <p class="description">Node.js / Express server</p>
+        <div class="metric"><strong id="backend-time">—</strong><span>response time</span></div>
+        <p class="detail" id="backend-detail">Waiting for API response.</p>
+      </article>
+
+      <article class="status-card" id="database-card">
+        <div class="card-head"><span class="service-icon">▤</span><span class="pill neutral" id="database-status">Checking</span></div>
+        <h3>Database</h3>
+        <p class="description">PostgreSQL connectivity</p>
+        <div class="metric"><strong id="database-time">—</strong><span>query time</span></div>
+        <p class="detail" id="database-detail">Testing a real SQL query.</p>
+      </article>
+    </section>
+
+    <section class="lower-grid">
+      <article class="panel">
+        <div class="panel-heading">
+          <div><p class="eyebrow">SERVER DETAILS</p><h3>Runtime information</h3></div>
+          <span class="small-tag">LIVE</span>
+        </div>
+        <div class="info-row"><span>Node.js version</span><strong id="node-version">—</strong></div>
+        <div class="info-row"><span>Platform</span><strong id="platform">—</strong></div>
+        <div class="info-row"><span>Server uptime</span><strong id="uptime">—</strong></div>
+        <div class="info-row"><span>API endpoint</span><strong class="mono">/api/health</strong></div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-heading">
+          <div><p class="eyebrow">DIAGNOSTIC LOG</p><h3>Latest check</h3></div>
+          <span class="small-tag">STATUS</span>
+        </div>
+        <div id="log" class="log" role="status" aria-live="polite">
+          <div class="log-line"><span class="log-dot"></span><span>Waiting to run health check…</span></div>
+        </div>
+        <p class="note">The database check runs <code>SELECT 1</code>. No database records are created or changed.</p>
+      </article>
+    </section>
+
+    <footer>
+      <span>Server Health Monitor</span>
+      <span>Automatic checks · Every 30 seconds</span>
+    </footer>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
